@@ -22,6 +22,9 @@ app.listen(parseInt(process.env.port), () => {
 
 const whitelist = [
   "http://localhost",
+  "http://localhost:8080",
+  "http://localhost:3000",
+  "http://127.0.0.1:8080",
   "http://localhost:3001",
   "https://utwgpa.com",
   "http://utwgpa.com",
@@ -154,6 +157,27 @@ app.patch(endpoint + "/classroom/:id", cors(corsOptions), classroomModifyModule)
 
 const classroomIsActiveModule = require("./classroom/is-active.js");
 app.patch(endpoint + "/classroom/:id/status", cors(corsOptions), classroomIsActiveModule);
+
+const specialGetSettingsModule = require("./special/get-settings.js");
+app.get(endpoint + "/special/settings", cors(corsOptions), specialGetSettingsModule);
+
+const specialUpdateSettingsModule = require("./special/update-settings.js");
+app.patch(endpoint + "/special/settings", cors(corsOptions), specialUpdateSettingsModule);
+
+const specialGetResultModule = require("./special/get-result.js");
+app.get(endpoint + "/special/result/:part/:id_card", cors(corsOptions), specialGetResultModule);
+
+const specialReportModule = require("./special/report.js");
+app.post(endpoint + "/special/report/:part/:id_card", cors(corsOptions), specialReportModule);
+
+const specialGetResultAnyModule = require("./special/get-result-any.js");
+app.get(endpoint + "/special/result/:id_card", cors(corsOptions), specialGetResultAnyModule);
+
+const specialReportAnyModule = require("./special/report-any.js");
+app.post(endpoint + "/special/report/:id_card", cors(corsOptions), specialReportAnyModule);
+
+const specialWithdrawAnyModule = require("./special/withdraw-any.js");
+app.post(endpoint + "/special/withdraw/:id_card", cors(corsOptions), specialWithdrawAnyModule);
 
 /** Cron Job */
 const summeryMidOfDayCorn = require("./cron/mid-of-day.js");
