@@ -1,0 +1,46 @@
+CREATE TABLE IF NOT EXISTS `register_special_score_mid` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `id_card` varchar(13) COLLATE utf8mb4_general_ci NOT NULL COMMENT 'เลขบัตรประชาชน (ใช้ค้นหา)',
+  `fullname` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `program` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT 'ชื่อห้อง/โครงการ',
+  `exam_no` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT 'เลขที่นั่งสอบ',
+  `score_match` double DEFAULT NULL,
+  `score_thai` double DEFAULT NULL,
+  `score_science` double DEFAULT NULL,
+  `score_english` double DEFAULT NULL,
+  `score_total` double DEFAULT NULL,
+  `rank_no` int DEFAULT NULL COMMENT 'ลำดับที่',
+  `result` enum('pass','fail','reserve') COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT 'ผ่าน / ไม่ผ่าน / สำรอง',
+  `reserve_no` int DEFAULT NULL COMMENT 'ลำดับสำรอง',
+  `report_status` enum('pending','accept','unaccept') COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'pending' COMMENT 'รายงานตัว: รอ / ยืนยัน / สละสิทธิ์',
+  `reported_at` datetime DEFAULT NULL,
+  `appointment_date` datetime DEFAULT NULL COMMENT 'วันนัดมอบตัว',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_id_card` (`id_card`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `register_special_score_high` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `id_card` varchar(13) COLLATE utf8mb4_general_ci NOT NULL COMMENT 'เลขบัตรประชาชน (ใช้ค้นหา)',
+  `fullname` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `program` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT 'ชื่อห้อง/โครงการ',
+  `exam_no` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT 'เลขที่นั่งสอบ',
+  `score_match` double DEFAULT NULL,
+  `score_thai` double DEFAULT NULL,
+  `score_science` double DEFAULT NULL,
+  `score_english` double DEFAULT NULL,
+  `score_total` double DEFAULT NULL,
+  `rank_no` int DEFAULT NULL COMMENT 'ลำดับที่',
+  `result` enum('pass','fail','reserve') COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT 'ผ่าน / ไม่ผ่าน / สำรอง',
+  `reserve_no` int DEFAULT NULL COMMENT 'ลำดับสำรอง',
+  `report_status` enum('pending','accept','unaccept') COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'pending' COMMENT 'รายงานตัว: รอ / ยืนยัน / สละสิทธิ์',
+  `reported_at` datetime DEFAULT NULL,
+  `appointment_date` datetime DEFAULT NULL COMMENT 'วันนัดมอบตัว',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_id_card` (`id_card`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+

@@ -13,9 +13,9 @@ var process = 'UAT';
 function errswal(msg) {
   console.log('msg', msg);
   Swal.fire({
-      icon: 'error',
-      title: 'System error 500',
-      text: msg ? msg : ''
+      icon: 'info',
+      title: 'ระบบยังไม่เปิดให้บริการ',
+      text: 'ขณะนี้อาจยังไม่ถึงช่วงเวลารับสมัคร หรือระบบอยู่นอกช่วงเวลาให้บริการ โปรดลองใหม่ภายหลัง'
   })
 }
 

@@ -230,7 +230,7 @@ if(localStorage.bbtoken || true) {
             <div class="sidebar-icon">
             <i class="bi bi-file-earmark-spreadsheet-fill"></i>
             </div>
-            <p style="color: #fff;margin: 0;">ระบบรับสมัครนักเรียน</p>
+            <p style="color: #fff;margin: 0;">รับสมัครห้องปกติ</p>
           </div>
           <b class="text-white"><i class="bi bi-chevron-down"></i></b>
         </div>
@@ -322,7 +322,8 @@ if(localStorage.bbtoken || true) {
     </a>
     <div id="sidebar-setting-sub" class="sub-menu list-group" style="display: none;">
       <a  href="./settingstudent.html"  class="list-group-item list-group-item-action">ระบบแก้ตัวนักเรียน</a>
-      <a  href="./studentregister.html"  class="list-group-item list-group-item-action">ระบบรับสมัครนักเรียน</a>
+      <a  href="./studentregister.html"  class="list-group-item list-group-item-action">รับสมัครห้องปกติ</a>
+      <a  href="./special-register-setting.html"  class="list-group-item list-group-item-action">รับสมัครห้องพิเศษ</a>
       <a  href="./repeatregister.html"  class="list-group-item list-group-item-action">ระบบลงทะเบียนเรียนซ้ำ</a>
     </div>
 
